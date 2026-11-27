@@ -1,24 +1,38 @@
-# Contribuer à coda
+# Contributing to coda
 
-Merci de vouloir aider ! Voici comment participer.
+Thanks for helping! Contributions in English or French are welcome.
 
-## Signaler un problème ou proposer une idée
+## Report a problem or suggest an idea
 
-Ouvre une [issue](../../issues) en décrivant clairement le problème ou la proposition. Vérifie d'abord qu'une issue similaire n'existe pas déjà.
+Open an [issue](../../issues) that clearly describes the problem or the idea. Please check first that a similar issue does not already exist.
 
-## Proposer une modification
+## Propose a change
 
-1. Fais un *fork* du dépôt et clone-le.
-2. Crée une branche à partir de `main` : `git checkout -b ma-modification`.
-3. Fais tes changements, avec des commits courts et des messages clairs.
-4. Pousse ta branche et ouvre une *pull request* vers `main` en expliquant ce que tu as changé et pourquoi.
+1. Fork the repository and clone it.
+2. Install and start the app: `npm install` then `npm run dev`.
+3. Create a branch from `main`: `git checkout -b my-change`.
+4. Make your changes in small commits with clear messages.
+5. Run `npm run lint` and `npm run build` to check nothing is broken.
+6. Push your branch and open a pull request to `main` explaining what you changed and why.
 
-## Bonnes pratiques
+## Write a lesson
 
-- Une pull request = un sujet.
-- Ne commite jamais de secrets (mots de passe, clés d'API, fichiers `.env`).
-- Reste bienveillant et respectueux dans les échanges.
+Each lesson is one TypeScript file in `src/lessons/`. Look at `01-first-component.ts` for a complete example.
 
-Les contributions en français ou en anglais sont acceptées.
+1. Copy an existing lesson to a new file, for example `03-lists.ts`.
+2. Give it a unique `slug` (it becomes the URL `/learn/<slug>`), a title, a summary, a level and a duration.
+3. Write its `steps`. Each step has:
+   - `body`: the explanation, in Markdown. Keep it short: one idea per step.
+   - `starterCode`: the code shown in the editor when the step opens.
+   - `checks`: the goals. The `has(label, pattern)` helper passes when the code matches a regular expression (comments and extra spaces are ignored). For anything more complex, write your own `test(code)` function.
+   - `hint` (optional): a nudge shown when the learner asks for help.
+4. Register the lesson in `src/lessons/index.ts`, in the order learners should follow.
+5. Try it in the browser: make sure each goal turns green with a correct answer and stays grey with a wrong one.
 
-En contribuant, tu acceptes que ton travail soit publié sous la [licence MIT](LICENSE) du projet.
+## Good practices
+
+- One pull request = one topic.
+- Never commit secrets (passwords, API keys, `.env` files).
+- Be kind and respectful in discussions.
+
+By contributing, you agree that your work is published under the project's [MIT license](LICENSE).

@@ -24,3 +24,13 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Next.js
+/.next/
+/out/
+/coverage
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+.yarn/*
+.pnp.*

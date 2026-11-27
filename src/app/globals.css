@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgb(139 92 246 / 0.18), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgb(34 211 238 / 0.12), transparent 60%),
+    #07070d;
+  color: #ededf5;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #c4b5fd, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Lesson text rendered from Markdown */
+.prose-coda {
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.prose-coda p + p,
+.prose-coda pre {
+  margin-top: 0.9rem;
+}
+.prose-coda strong {
+  color: #fff;
+  font-weight: 600;
+}
+.prose-coda code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.85em;
+  color: #c4b5fd;
+  background: rgb(139 92 246 / 0.12);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+}
+.prose-coda pre {
+  background: #0b0b14;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+}
+.prose-coda pre code {
+  background: none;
+  padding: 0;
+  color: #e4e4f0;
+}
+
+/* Let the Sandpack editor and preview fill their panels */
+.lesson-root > .sp-wrapper {
+  flex: 1;
+  min-height: 0;
+}
+.sp-layout,
+.sp-stack {
+  height: 100%;
+}
